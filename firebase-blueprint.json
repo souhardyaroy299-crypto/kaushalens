@@ -1,0 +1,256 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Protected administrator lookup document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Registered KaushalLens account with RBAC role, approval status, and preferred language.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["super_admin", "instructor", "learner"] },
+        "requestedRole": { "type": "string", "enum": ["instructor", "learner"] },
+        "preferredLanguage": { "type": "string", "enum": ["en", "bn", "hi"] },
+        "approvalStatus": { "type": "string", "enum": ["pending", "approved", "rejected", "suspended"] },
+        "bio": { "type": "string", "maxLength": 400 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "lastActiveAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "email", "role", "preferredLanguage", "approvalStatus", "createdAt", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Skill Library course module.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 1200 },
+        "category": { "type": "string", "maxLength": 100 },
+        "difficulty": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "estimatedMinutes": { "type": "number" },
+        "objectives": { "type": "array" },
+        "prerequisites": { "type": "array" },
+        "published": { "type": "boolean" },
+        "sequence": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "description", "category", "difficulty", "estimatedMinutes", "published", "sequence", "createdAt", "updatedAt"]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "Multilingual step-by-step lesson inside a course.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 160 },
+        "summary": { "type": "string", "maxLength": 600 },
+        "contentEn": { "type": "string", "maxLength": 6000 },
+        "contentBn": { "type": "string", "maxLength": 6000 },
+        "contentHi": { "type": "string", "maxLength": 6000 },
+        "sequence": { "type": "number" },
+        "estimatedMinutes": { "type": "number" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "courseId", "title", "contentEn", "sequence", "published", "createdAt", "updatedAt"]
+    },
+    "PracticeSession": {
+      "title": "PracticeSession",
+      "description": "Recorded interactive Practice Lab session for a learner.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "learnerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "learnerName": { "type": "string", "maxLength": 100 },
+        "challengeId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "challengeTitle": { "type": "string", "maxLength": 160 },
+        "language": { "type": "string", "enum": ["en", "bn", "hi"] },
+        "completionStatus": { "type": "string", "enum": ["in_progress", "completed", "needs_review"] },
+        "actionsCount": { "type": "number" },
+        "errorCount": { "type": "number" },
+        "hintsUsed": { "type": "number" },
+        "attempts": { "type": "number" },
+        "durationSeconds": { "type": "number" },
+        "actionLog": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "learnerId", "learnerName", "challengeId", "challengeTitle", "language", "completionStatus", "actionsCount", "errorCount", "hintsUsed", "attempts", "durationSeconds", "createdAt", "updatedAt"]
+    },
+    "Assessment": {
+      "title": "Assessment",
+      "description": "Verified event-based assessment report stored per practice submission.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "learnerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "learnerName": { "type": "string", "maxLength": 100 },
+        "challengeId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "challengeTitle": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "maxLength": 100 },
+        "language": { "type": "string", "enum": ["en", "bn", "hi"] },
+        "score": { "type": "number" },
+        "accuracy": { "type": "number" },
+        "stepsCompleted": { "type": "number" },
+        "totalSteps": { "type": "number" },
+        "errorCount": { "type": "number" },
+        "attempts": { "type": "number" },
+        "hintsUsed": { "type": "number" },
+        "durationSeconds": { "type": "number" },
+        "status": { "type": "string", "enum": ["Completed", "Needs Improvement"] },
+        "aiGenerated": { "type": "boolean" },
+        "dimensions": { "type": "object" },
+        "mistakes": { "type": "array" },
+        "completedStepLabels": { "type": "array" },
+        "feedback": { "type": "string", "maxLength": 4000 },
+        "strengths": { "type": "array" },
+        "improvements": { "type": "array" },
+        "nextPractice": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "learnerId", "learnerName", "challengeId", "challengeTitle", "category", "language", "score", "accuracy", "stepsCompleted", "totalSteps", "errorCount", "attempts", "hintsUsed", "status", "feedback", "createdAt"]
+    },
+    "LearningProgress": {
+      "title": "LearningProgress",
+      "description": "Learner completion and competency status for a course.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 200, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "learnerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseTitle": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "maxLength": 100 },
+        "completionPercentage": { "type": "number" },
+        "lessonsCompleted": { "type": "number" },
+        "bestScore": { "type": "number" },
+        "competencyLevel": { "type": "string", "enum": ["Novice", "Developing", "Proficient", "Master"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "learnerId", "courseId", "courseTitle", "category", "completionPercentage", "lessonsCompleted", "bestScore", "competencyLevel", "updatedAt"]
+    },
+    "InstructorAssignment": {
+      "title": "InstructorAssignment",
+      "description": "Links an instructor to an assigned learner without leaking unassignable emails.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 260, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instructorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "learnerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "learnerName": { "type": "string", "maxLength": 100 },
+        "learnerLanguage": { "type": "string", "enum": ["en", "bn", "hi"] },
+        "assignedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "instructorId", "learnerId", "learnerName", "learnerLanguage", "assignedBy", "createdAt"]
+    },
+    "InstructorNote": {
+      "title": "InstructorNote",
+      "description": "Guidance note left by an assigned instructor or admin for a learner.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instructorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instructorName": { "type": "string", "maxLength": 100 },
+        "learnerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "note": { "type": "string", "minLength": 2, "maxLength": 1200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "instructorId", "instructorName", "learnerId", "note", "createdAt"]
+    },
+    "AIConversation": {
+      "title": "AIConversation",
+      "description": "Private multilingual AI Teacher conversation history for a learner.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "learnerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 160 },
+        "language": { "type": "string", "enum": ["en", "bn", "hi"] },
+        "messages": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "learnerId", "title", "language", "messages", "createdAt", "updatedAt"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Configurable platform-wide evaluation rules and access policies.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "requireApprovalForCloud": { "type": "boolean" },
+        "allowPublicPracticeLab": { "type": "boolean" },
+        "passingScoreThreshold": { "type": "number" },
+        "errorPenaltyPoints": { "type": "number" },
+        "hintPenaltyPoints": { "type": "number" },
+        "defaultLanguage": { "type": "string", "enum": ["en", "bn", "hi"] },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "requireApprovalForCloud", "allowPublicPracticeLab", "passingScoreThreshold", "errorPenaltyPoints", "hintPenaltyPoints", "defaultLanguage", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Privileged admin membership records"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private user account profiles with PII isolated to owner and admin"
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Skill Library courses"
+    },
+    "/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/Lesson" },
+      "description": "Multilingual step-by-step lessons"
+    },
+    "/practiceSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/PracticeSession" },
+      "description": "Practice Lab session event logs"
+    },
+    "/assessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/Assessment" },
+      "description": "Verified assessment results and AI coaching feedback"
+    },
+    "/learningProgress/{progressId}": {
+      "schema": { "$ref": "#/entities/LearningProgress" },
+      "description": "Per-learner per-course progress records"
+    },
+    "/instructorAssignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/InstructorAssignment" },
+      "description": "Instructor to learner assignments"
+    },
+    "/instructorNotes/{noteId}": {
+      "schema": { "$ref": "#/entities/InstructorNote" },
+      "description": "Instructor guidance notes for learners"
+    },
+    "/aiConversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/AIConversation" },
+      "description": "Private AI Teacher conversation threads"
+    },
+    "/platformSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/PlatformSettings" },
+      "description": "Global platform settings and assessment rubric parameters"
+    }
+  }
+}

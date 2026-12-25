@@ -1,0 +1,6 @@
+{
+  "name": "KaushalLens",
+  "description": "Multilingual AI-powered practical digital literacy platform with interactive simulations, event-based mistake detection, and performance intelligence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
